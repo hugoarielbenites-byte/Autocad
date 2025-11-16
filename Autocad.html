@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dibujo Técnico en AutoCAD - EETP N° 462</title>
+    <style>
+        /* Estilos generales con tipografía técnica IRAM y colores lúdicos */
+        @import url('https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap');
+        
+        :root {
+            --color-primary: #3498db;
+            --color-secondary: #2ecc71;
+            --color-accent: #e74c3c;
+            --color-warning: #f39c12;
+            --color-background: #f8f9fa;
+            --color-dark: #2c3e50;
+            --color-light: #ecf0f1;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, var(--color-light) 0%, #ffffff 100%);
+            color: #333;
+            letter-spacing: 0.5px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--color-dark) 0%, var(--color-primary) 100%);
+            color: white;
+            padding: 25px 0;
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 5px solid var(--color-warning);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Roboto Mono', monospace;
+            color: var(--color-dark);
+            font-weight: 700;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        h2 {
+            font-size: 2rem;
+            margin-top: 30px;
+            border-bottom: 3px solid var(--color-secondary);
+            padding-bottom: 10px;
+            background: linear-gradient(to right, transparent, rgba(46, 204, 113, 0.1));
+            padding-left: 15px;
+            border-radius: 0 0 5px 5px;
+        }
+        
+        h3 {
+            font-size: 1.5rem;
+            color: var(--color-primary);
+            background: rgba(52, 152, 219, 0.1);
+            padding: 10px 15px;
+            border-radius: 5px;
+        }
+        
+        h4 {
+            font-size: 1.2rem;
+            color: var(--color-dark);
+            margin-top: 20px;
+            border-left: 4px solid var(--color-warning);
+            padding-left: 10px;
+        }
+        
+        /* Estilos para botones de concepto */
+        .concepto {
+            margin-bottom: 25px;
+            border: 2px solid var(--color-primary);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .concepto:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+        }
+        
+        .concepto-btn {
+            background: linear-gradient(135deg, var(--color-primary) 0%, #2980b9 100%);
+            color: white;
+            border: none;
+            padding: 18px 25px;
+            width: 100%;
+            text-align: left;
+            font-family: 'Roboto Mono', monospace;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.3s;
+            display: flex;
+            align-items: center;
+        }
+        
+        .concepto-btn:hover {
+            background: linear-gradient(135deg, #2980b9 0%, var(--color-primary) 100%);
+        }
+        
+        .concepto-content {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out, padding 0.3s;
+            background-color: white;
+        }
+        
+        .concepto-content.active {
+            padding: 25px;
+            max-height: 5000px;
+        }
+        
+        .pregunta {
+            margin-bottom: 20px;
+            padding: 18px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-left: 5px solid var(--color-accent);
+            border-radius: 0 8px 8px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        
+        .respuesta {
+            margin-top: 15px;
+            padding: 15px;
+            background: linear-gradient(135deg, #e8f4fc 0%, #d6eaf8 100%);
+            border-radius: 8px;
+            display: none;
+            border: 1px solid var(--color-primary);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        
+        .respuesta-btn {
+            background: linear-gradient(135deg, var(--color-secondary) 0%, #27ae60 100%);
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-family: 'Roboto', sans-serif;
+            font-weight: 500;
+            margin-top: 10px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .respuesta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+        
+        .fuente {
+            font-style: italic;
+            color: #7f8c8d;
+            margin-top: 10px;
+            font-size: 0.9rem;
+            padding: 8px;
+            background: rgba(255,255,255,0.7);
+            border-radius: 4px;
+        }
+        
+        /* Estilos para imágenes */
+        .image-container {
+            text-align: center;
+            margin: 25px 0;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            border: 1px solid #e0e0e0;
+        }
+        
+        .image-container img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .image-caption {
+            font-style: italic;
+            color: #666;
+            margin-top: 10px;
+            font-size: 0.9rem;
+            padding: 8px;
+            background: rgba(241, 196, 15, 0.1);
+            border-radius: 4px;
+            display: inline-block;
+        }
+        
+        /* Estilos para listas */
+        ul, ol {
+            margin-left: 25px;
+        }
+        
+        li {
+            margin-bottom: 10px;
+            padding-left: 5px;
+        }
+        
+        /* Estilos para actividades */
+        .actividad {
+            background: linear-gradient(135deg, #e8f4fc 0%, #d6eaf8 100%);
+            padding: 25px;
+            border-radius: 10px;
+            margin: 35px 0;
+            border-left: 8px solid var(--color-primary);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+        }
+        
+        .actividad h3 {
+            margin-top: 0;
+            background: none;
+            padding: 0;
+        }
+        
+        .paso {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            border-left: 6px solid var(--color-warning);
+            box-shadow: 0 3px 6px rgba(0,0,0,0.08);
+            transition: transform 0.2s;
+        }
+        
+        .paso:hover {
+            transform: translateX(5px);
+        }
+        
+        .comando {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 12px 15px;
+            border-radius: 6px;
+            font-family: 'Roboto Mono', monospace;
+            margin: 12px 0;
+            border-left: 4px solid var(--color-secondary);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        /* Estilos para tablas */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-family: 'Roboto', sans-serif;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px 15px;
+            text-align: left;
+        }
+        
+        th {
+            background: linear-gradient(135deg, var(--color-primary) 0%, #2980b9 100%);
+            color: white;
+            font-weight: bold;
+            font-family: 'Roboto Mono', monospace;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        
+        tr:hover {
+            background-color: #e8f4fc;
+        }
+        
+        /* Estilos para footer */
+        footer {
+            background: linear-gradient(135deg, var(--color-dark) 0%, #34495e 100%);
+            color: white;
+            text-align: center;
+            padding: 25px 0;
+            margin-top: 50px;
+            font-family: 'Roboto', sans-serif;
+            box-shadow: 0 -4px 12px rgba(0,0,0,0.1);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            h2 {
+                font-size: 1.6rem;
+            }
+            
+            .concepto-btn {
+                padding: 15px 20px;
+                font-size: 1rem;
+            }
+        }
+        
+        /* Animación para botones de flecha */
+        .arrow {
+            margin-right: 10px;
+            transition: transform 0.3s;
+        }
+        
+        .concepto-btn.active .arrow {
+            transform: rotate(90deg);
+        }
+        
+        /* Efectos de brillo para elementos importantes */
+        .highlight {
+            background: linear-gradient(135deg, rgba(255,255,255,0) 0%, rgba(241, 196, 15, 0.2) 100%);
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Dibujo Técnico en AutoCAD</h1>
+            <p>EETP N° 462 - Departamento de Dibujo Técnico</p>
+        </div>
+    </header>
+    
+    <div class="container">
+        <section id="introduccion">
+            <h2>Introducción al Dibujo Técnico con AutoCAD</h2>
+            <p>AutoCAD es un software de diseño y dibujo asistido por computadora (CAD) que se utiliza para crear dibujos 2D y modelos 3D. Es una herramienta versátil y fundamental para diversos profesionales ya que permite diseñar, visualizar y modificar proyectos con gran precisión.</p>
+            
+            <div class="image-container">
+                <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Interfaz de AutoCAD">
+                <p class="image-caption">Interfaz de usuario de AutoCAD - Fuente: Manual de AutoCAD</p>
+            </div>
+        </section>
+        
+        <section id="conceptos">
+            <h2>Conceptos Fundamentales</h2>
+            
+            <div class="concepto">
+                <button class="concepto-btn">
+                    <span class="arrow">▶</span> Concepto 1: Interfaz de Usuario y Comandos Básicos
+                </button>
+                <div class="concepto-content">
+                    <h3>Elementos de la Interfaz de AutoCAD</h3>
+                    <p>La interfaz de AutoCAD está compuesta por varios elementos que facilitan el trabajo de dibujo técnico.</p>
+                    
+                    <div class="image-container">
+                        <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Elementos de la interfaz de AutoCAD">
+                        <p class="image-caption">Elementos principales de la interfaz de AutoCAD</p>
+                    </div>
+                    
+                    <div class="pregunta">
+                        <h4>Pregunta 1.1:</h4>
+                        <p>¿Qué función cumple la Barra de Estado en AutoCAD y qué información muestra?</p>
+                        <button class="respuesta-btn" onclick="mostrarRespuesta('respuesta1-1')">Ver Respuesta</button>
+                        <div id="respuesta1-1" class="respuesta">
+                            <p>La Barra de Estado en AutoCAD proporciona un acceso rápido a las herramientas de dibujo más utilizadas y muestra información clave sobre el entorno de dibujo, como la posición del cursor en forma de coordenadas, el espacio de trabajo actual y el estado de funciones como rejilla de dibujo y rastreo polar.</p>
+                            <p class="fuente">Fuente: Capítulo 1 - "Interfaz del Usuario", punto 14</p>
+                        </div>
+                    </div>
+                    
+                    <div class="pregunta">
+                        <h4>Pregunta 1.2:</h4>
+                        <p>¿Cuál es la diferencia entre el Espacio Modelo y el Espacio Presentación en AutoCAD?</p>
+                        <button class="respuesta-btn" onclick="mostrarRespuesta('respuesta1-2')">Ver Respuesta</button>
+                        <div id="respuesta1-2" class="respuesta">
+                            <p>El Espacio Modelo es el área de dibujo principal donde se crea el diseño, mientras que el Espacio Presentación se utiliza para organizar y preparar el dibujo para su impresión o presentación, permitiendo configurar diferentes vistas y escalas en un formato de papel específico.</p>
+                            <p class="fuente">Fuente: Capítulo 1 - "Interfaz del Usuario", punto 12</p>
+                        </div>
+                    </div>
+                    
+                    <div class="pregunta">
+                        <h4>Pregunta 1.3:</h4>
+                        <p>¿Qué función cumple la tecla F8 en AutoCAD y por qué es importante en dibujo técnico?</p>
+                        <button class="respuesta-btn" onclick="mostrarRespuesta('respuesta1-3')">Ver Respuesta</button>
+                        <div id="respuesta1-3" class="respuesta">
+                            <p>La tecla F8 activa/desactiva el Modo Ortogonal, que restringe el movimiento del cursor a las direcciones horizontal o vertical. Esto es fundamental en dibujo técnico para garantizar la precisión en la creación de líneas perpendiculares y paralelas.</p>
+                            <p class="fuente">Fuente: Capítulo 8 - "Barra de Estado", punto sobre Modo Ortogonal</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="concepto">
+                <button class="concepto-btn">
+                    <span class="arrow">▶</span> Concepto 2: Herramientas de Dibujo y Modificación
+                </button>
+                <div class="concepto-content">
+                    <h3>Comandos Esenciales para Dibujo Técnico</h3>
+                    <p>AutoCAD cuenta con una amplia variedad de comandos para crear y modificar objetos en el dibujo.</p>
+                    
+                    <div class="image-container">
+                        <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Herramientas de dibujo en AutoCAD">
+                        <p class="image-caption">Barra de herramientas de dibujo en AutoCAD</p>
+                    </div>
+                    
+                    <div class="pregunta">
+                        <h4>Pregunta 2.1:</h4>
+                        <p>¿Cuál es la diferencia entre el comando LÍNEA y el comando POLILÍNEA en AutoCAD?</p>
+                        <button class="respuesta-btn" onclick="mostrarRespuesta('respuesta2-1')">Ver Respuesta</button>
+                        <div id="respuesta2-1" class="respuesta">
+                            <p>El comando LÍNEA crea segmentos de línea separados e independientes, mientras que POLILÍNEA crea una secuencia de segmentos conectados que forman un único objeto. Esto permite editar toda la polilínea como una unidad y es útil para crear contornos cerrados.</p>
+                            <p class="fuente">Fuente: Capítulo 3 - "Comandos - Grupo de Herramientas: Dibujo", sección Polilínea</p>
+                        </div>
+                    </div>
+                    
+                    <div class="pregunta">
+                        <h4>Pregunta 2.2:</h4>
+                        <p>¿Para qué se utiliza el comando DESFASE (OFFSET) y en qué situaciones es particularmente útil?</p>
+                        <button class="respuesta-btn" onclick="mostrarRespuesta('respuesta2-2')">Ver Respuesta</button>
+                        <div id="respuesta2-2" class="respuesta">
+                            <p>El comando DESFASE crea objetos paralelos a una distancia específica del objeto original. Es especialmente útil para crear grosores de muros, líneas paralelas en dibujos técnicos y elementos concéntricos en piezas mecánicas.</p>
+                            <p class="fuente">Fuente: Capítulo 4 - "Comandos - Grupo de Herramientas: Modificar", sección Desfase</p>
+                        </div>
+                    </div>
+                    
+                    <div class="pregunta">
+                        <h4>Pregunta 2.3:</h4>
+                        <p>¿Qué función cumple el comando RECORTAR (TRIM) y cómo se utiliza correctamente?</p>
+                        <button class="respuesta-btn" onclick="mostrarRespuesta('respuesta2-3')">Ver Respuesta</button>
+                        <div id="respuesta2-3" class="respuesta">
+                            <p>El comando RECORTAR elimina partes de objetos que se extienden más allá de sus intersecciones. Se utiliza seleccionando primero los objetos que servirán como límites (presionando ENTER si se usan todos), y luego seleccionando las partes a recortar.</p>
+                            <p class="fuente">Fuente: Capítulo 4 - "Comandos - Grupo de Herramientas: Modificar", sección Recortar</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="concepto">
+                <button class="concepto-btn">
+                    <span class="arrow">▶</span> Concepto 3: Gestión de Capas y Propiedades
+                </button>
+                <div class="concepto-content">
+                    <h3>Organización del Dibujo mediante Capas</h3>
+                    <p>Las capas son fundamentales para mantener un dibujo organizado y cumplir con las normas de representación técnica.</p>
+                    
+                    <div class="image-container">
+                        <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Administrador de capas en AutoCAD">
+                        <p class="image-caption">Ventana del administrador de propiedades de capas</p>
+                    </div>
+                    
+                    <div class="pregunta">
+                        <h4>Pregunta 3.1:</h4>
+                        <p>¿Cuáles son los principales beneficios de utilizar capas en un dibujo de AutoCAD?</p>
+                        <button class="respuesta-btn" onclick="mostrarRespuesta('respuesta3-1')">Ver Respuesta</button>
+                        <div id="respuesta3-1" class="respuesta">
+                            <p>Los beneficios incluyen: organización de objetos relacionados, control de visualización (mostrar/ocultar elementos), control de propiedades (color, tipo de línea, grosor), mejor rendimiento en dibujos complejos y mantenimiento de estándares de dibujo.</p>
+                            <p class="fuente">Fuente: Capítulo 7 - "Comandos - Grupo de Herramientas: Capas", sección Beneficios</p>
+                        </div>
+                    </div>
+                    
+                    <div class="pregunta">
+                        <h4>Pregunta 3.2:</h4>
+                        <p>¿Qué tipos de línea se utilizan comúnmente en dibujo técnico según normas IRAM y para qué se emplea cada una?</p>
+                        <button class="respuesta-btn" onclick="mostrarRespuesta('respuesta3-2')">Ver Respuesta</button>
+                        <div id="respuesta3-2" class="respuesta">
+                            <p>Según normas IRAM:
+                                <ul>
+                                    <li>Línea continua gruesa: contornos visibles</li>
+                                    <li>Línea continua fina: líneas de cota, rayados</li>
+                                    <li>Línea de trazos: contornos ocultos</li>
+                                    <li>Línea de centro: ejes de simetría</li>
+                                </ul>
+                            </p>
+                            <p class="fuente">Fuente: Normas IRAM 4501 y 4502 para dibujo técnico</p>
+                        </div>
+                    </div>
+                    
+                    <div class="pregunta">
+                        <h4>Pregunta 3.3:</h4>
+                        <p>¿Cómo se accede al Administrador de Propiedades de Capas y qué configuraciones permite realizar?</p>
+                        <button class="respuesta-btn" onclick="mostrarRespuesta('respuesta3-3')">Ver Respuesta</button>
+                        <div id="respuesta3-3" class="respuesta">
+                            <p>Se accede mediante: Inicio > Capas > Propiedades de capa > Administrador de propiedades de capas. Permite crear, renombrar y eliminar capas, establecer propiedades predeterminadas (color, tipo de línea, grosor), controlar visibilidad, bloquear capas y establecer la capa actual.</p>
+                            <p class="fuente">Fuente: Capítulo 7 - "Comandos - Grupo de Herramientas: Capas", sección Herramientas de Capas</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="concepto">
+                <button class="concepto-btn">
+                    <span class="arrow">▶</span> Concepto 4: Acotación y Anotaciones
+                </button>
+                <div class="concepto-content">
+                    <h3>Sistema de Acotación en Dibujo Técnico</h3>
+                    <p>La acotación correcta es esencial para comunicar información dimensional precisa en planos técnicos.</p>
+                    
+                    <div class="image-container">
+                        <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Ejemplo de acotación en AutoCAD">
+                        <p class="image-caption">Ejemplo de acotación correcta según normas técnicas</p>
+                    </div>
+                    
+                    <div class="pregunta">
+                        <h4>Pregunta 4.1:</h4>
+                        <p>¿Cuáles son las partes principales que componen una cota en AutoCAD?</p>
+                        <button class="respuesta-btn" onclick="mostrarRespuesta('respuesta4-1')">Ver Respuesta</button>
+                        <div id="respuesta4-1" class="respuesta">
+                            <p>Una cota está compuesta por: líneas de referencia o auxiliares, línea de cota, flechas y texto de cota (valor numérico).</p>
+                            <p class="fuente">Fuente: Capítulo 5 - "Comandos - Grupo de Herramientas: Anotación", sección Partes de una cota</p>
+                        </div>
+                    </div>
+                    
+                    <div class="pregunta">
+                        <h4>Pregunta 4.2:</h4>
+                        <p>¿Qué tipos de acotación existen en AutoCAD y cuándo se utiliza cada una?</p>
+                        <button class="respuesta-btn" onclick="mostrarRespuesta('respuesta4-2')">Ver Respuesta</button>
+                        <div id="respuesta4-2" class="respuesta">
+                            <p>Los tipos principales son:
+                                <ul>
+                                    <li>Lineal: para distancias horizontales/verticales</li>
+                                    <li>Alineada: para distancias en ángulo</li>
+                                    <li>Angular: para medir ángulos entre líneas</li>
+                                    <li>Radio/Diámetro: para círculos y arcos</li>
+                                    <li>Coordenadas: para posiciones relativas</li>
+                                </ul>
+                            </p>
+                            <p class="fuente">Fuente: Capítulo 5 - "Comandos - Grupo de Herramientas: Anotación", sección Tipos de cotas</p>
+                        </div>
+                    </div>
+                    
+                    <div class="pregunta">
+                        <h4>Pregunta 4.3:</h4>
+                        <p>¿Por qué es importante activar la Referencia a Objetos (F3) antes de acotar y qué puntos de referencia son los más utilizados?</p>
+                        <button class="respuesta-btn" onclick="mostrarRespuesta('respuesta4-3')">Ver Respuesta</button>
+                        <div id="respuesta4-3" class="respuesta">
+                            <p>La Referencia a Objetos permite seleccionar puntos exactos en los objetos (final, medio, centro, intersección), garantizando precisión en la acotación. Los puntos más utilizados son: punto final, punto medio, centro e intersección.</p>
+                            <p class="fuente">Fuente: Capítulo 8 - "Barra de Estado", sección Ajuste a Objetos 2D</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="actividad">
+            <div class="actividad">
+                <h2>Actividad Práctica: Plano de una Pieza Mecánica</h2>
+                <h3>Objetivo</h3>
+                <p>Crear el plano técnico completo de una pieza mecánica aplicando todos los conceptos aprendidos, incluyendo formato A4 con rótulo según normas IRAM.</p>
+                
+                <div class="image-container">
+                    <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=700&q=80" alt="Ejemplo de plano técnico">
+                    <p class="image-caption">Ejemplo de plano técnico con formato A4 y rótulo según normas IRAM</p>
+                </div>
+                
+                <h3>Tutorial Paso a Paso</h3>
+                
+                <div class="paso">
+                    <h4>Paso 1: Configuración Inicial</h4>
+                    <ol>
+                        <li>Abrir AutoCAD y crear un nuevo dibujo</li>
+                        <li>Configurar unidades: 
+                            <div class="comando">UNIDADES → Milímetros → Precisión: 0.00</div>
+                        </li>
+                        <li>Crear capas necesarias:
+                            <div class="comando">CAPA → Nuevas capas con propiedades:
+  - CONTORNOS: Color blanco, Línea continua, Grosor 0.50mm
+  - OCULTOS: Color azul, Línea de trazos, Grosor 0.25mm  
+  - COTAS: Color verde, Línea continua, Grosor 0.25mm
+  - EJES: Color rojo, Línea de centro, Grosor 0.25mm
+  - TEXTO: Color magenta, Línea continua, Grosor 0.25mm</div>
+                        </li>
+                    </ol>
+                </div>
+                
+                <div class="paso">
+                    <h4>Paso 2: Dibujo de la Pieza</h4>
+                    <ol>
+                        <li>Activar capa CONTORNOS:
+                            <div class="comando">Seleccionar capa CONTORNOS en lista desplegable de capas</div>
+                        </li>
+                        <li>Dibujar base rectangular (100x60mm):
+                            <div class="comando">RECTANGULO → Primer punto → @100,60</div>
+                        </li>
+                        <li>Activar Referencia a Objetos (F3)</li>
+                        <li>Dibujar agujeros (Ø10mm):
+                            <div class="comando">CIRCULO → Centro a 20,20 desde esquina → Radio 5</div>
+                            <div class="comando">CIRCULO → Centro a 80,20 desde esquina → Radio 5</div>
+                        </li>
+                        <li>Dibujar ranura central (40x15mm):
+                            <div class="comando">RECTANGULO → Desde punto medio del lado superior → @40,15</div>
+                        </li>
+                    </ol>
+                </div>
+                
+                <div class="paso">
+                    <h4>Paso 3: Líneas Ocultas y Ejes</h4>
+                    <ol>
+                        <li>Activar capa OCULTOS</li>
+                        <li>Dibujar líneas ocultas con comando LÍNEA</li>
+                        <li>Activar capa EJES</li>
+                        <li>Dibujar ejes de simetría:
+                            <div class="comando">LÍNEA → Desde punto medio → Modo Ortogonal (F8) activado</div>
+                        </li>
+                        <li>Dibujar marcas de centro en agujeros:
+                            <div class="comando">MARCA_CENTRO → Seleccionar círculos</div>
+                        </li>
+                    </ol>
+                </div>
+                
+                <div class="paso">
+                    <h4>Paso 4: Acotación</h4>
+                    <ol>
+                        <li>Activar capa COTAS</li>
+                        <li>Asegurar que Referencia a Objetos (F3) esté activada</li>
+                        <li>Aplicar cotas lineales:
+                            <div class="comando">ACOTAR → Lineal → Seleccionar puntos → Posicionar cota</div>
+                        </li>
+                        <li>Aplicar cotas de diámetro:
+                            <div class="comando">ACOTAR → Diámetro → Seleccionar círculos</div>
+                        </li>
+                        <li>Verificar que todas las cotas sean claras y completas</li>
+                    </ol>
+                </div>
+                
+                <div class="paso">
+                    <h4>Paso 5: Formato y Rótulo</h4>
+                    <ol>
+                        <li>Cambiar a Espacio Presentación (Pestaña Presentación)</li>
+                        <li>Configurar página:
+                            <div class="comando">ARCHIVO → Configurar página → Formato A4 → Orientación Horizontal</div>
+                        </li>
+                        <li>Insertar formato con rótulo:
+                            <div class="comando">RECTANGULO → 297,210 (formato A4)</div>
+                            <div class="comando">DESFASE → 10 (márgenes) → 25 (lateral izquierdo)</div>
+                        </li>
+                        <li>Crear rótulo técnico en esquina inferior derecha</li>
+                        <li>Agregar texto informativo:
+                            <div class="comando">TEXTO → Altura 5mm → 
+  - Título: "PLANO DE PIEZA MECÁNICA"
+  - Escala: 1:1
+  - Alumno: [Nombre completo]
+  - Fecha: [Fecha actual]
+  - EETP N° 462</div>
+                        </li>
+                    </ol>
+                </div>
+                
+                <div class="paso">
+                    <h4>Paso 6: Impresión/Exportación</h4>
+                    <ol>
+                        <li>Configurar trazado:
+                            <div class="comando">ARCHIVO → Trazar → Impresora: DWG to PDF</div>
+                        </li>
+                        <li>Seleccionar ventana de trazado</li>
+                        <li>Verificar escala 1:1 y centrado</li>
+                        <li>Exportar a PDF:
+                            <div class="comando">ACEPTAR → Guardar archivo PDF</div>
+                        </li>
+                    </ol>
+                </div>
+                
+                <h3>Criterios de Evaluación</h3>
+                <ul>
+                    <li>Uso correcto de capas y tipos de línea según normas IRAM (20%)</li>
+                    <li>Precisión dimensional y geométrica de la pieza (25%)</li>
+                    <li>Correcta aplicación del sistema de acotación (25%)</li>
+                    <li>Presentación del plano con formato A4 y rótulo completo (20%)</li>
+                    <li>Organización y limpieza del dibujo (10%)</li>
+                </ul>
+            </div>
+        </section>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p>Dibujo Técnico en AutoCAD - EETP N° 462</p>
+            <p>Departamento de Dibujo Técnico - Material educativo basado en normas IRAM</p>
+        </div>
+    </footer>
+    
+    <script>
+        // Script para mostrar/ocultar contenido de conceptos
+        document.querySelectorAll('.concepto-btn').forEach(button => {
+            button.addEventListener('click', () => {
+                const content = button.nextElementSibling;
+                const arrow = button.querySelector('.arrow');
+                
+                content.classList.toggle('active');
+                button.classList.toggle('active');
+                
+                // Cambiar la flecha
+                if (content.classList.contains('active')) {
+                    arrow.textContent = '▼';
+                } else {
+                    arrow.textContent = '▶';
+                }
+            });
+        });
+        
+        // Función para mostrar respuestas
+        function mostrarRespuesta(id) {
+            const respuesta = document.getElementById(id);
+            if (respuesta.style.display === 'block') {
+                respuesta.style.display = 'none';
+            } else {
+                respuesta.style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>
